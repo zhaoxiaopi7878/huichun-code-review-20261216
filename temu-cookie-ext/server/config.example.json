@@ -1,0 +1,19 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "cookie_pool_path": "../../temu-upload/商品上架草稿箱代码/cookie_pool.py",
+  "auto_append_store": true,
+  "backup_keep": 10,
+  "session_db": {
+    "enabled": true,
+    "module_dir": "../../代码/店铺现有商品采集",
+    "default_alias": "temu01",
+    "write_file": false
+  },
+  "mysql": {
+    "client": "C:/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe",
+    "login_path": "product-admin",
+    "database": "product_center",
+    "table": "shop_session_sync"
+  }
+}

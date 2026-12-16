@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>原品导入核对清单</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#182f34;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1460px;margin:auto;padding:30px clamp(16px,3vw,44px) 64px}
+header,.tools,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+h1{font-size:clamp(22px,2.7vw,29px);line-height:1.3;margin:0}
+p{margin:0;color:#536872}
+.intro{margin:16px 0 12px;padding:10px 14px;background:#edf5f3;border-left:4px solid #026351;color:#234a47}
+details{margin:0 0 18px;color:#384f56}summary{color:#065952;cursor:pointer}
+details li{margin:4px 0}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #adbfbd;border-radius:5px;padding:7px 12px}
+button,select{cursor:pointer}
+button:hover,select:hover{color:#026351;background:#edf5f3}
+:focus-visible{outline:3px solid #007775;outline-offset:2px}
+input{width:min(100%,360px)}
+.tools{gap:10px;justify-content:flex-start}
+#summary{margin-left:auto;color:#536872}
+nav{justify-content:flex-start;border-bottom:1px solid #d6e0de;margin:17px 0 0;gap:0 14px}
+nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:9px 5px;font-size:14px}
+nav button[aria-pressed=true]{color:#026351;border-color:currentColor;font-weight:700}
+nav span{margin-left:6px}
+table{width:100%;table-layout:fixed;border-spacing:0;overflow-wrap:anywhere}
+th,td{padding:11px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid #e0e8e6}
+th{font-size:13px;color:#495e61;background:#f3f7f6;position:sticky;top:0;z-index:1}
+th:first-child{width:7%}th:nth-child(2){width:26%}th:nth-child(3){width:10%}th:nth-child(4){width:9%}
+th:nth-child(5){width:12%}th:nth-child(6){width:14%}
+th small{display:block;font-size:12px;font-weight:400}
+tbody tr:hover, .opened{background:#f6faf9}
+.rownum{color:#536872}
+code{display:block;font:600 14px/1.55 Consolas,monospace;color:#065952}
+.muted{color:#667875;font-size:13px}
+.issue{color:#8a4207;font-size:13px}
+.issue+.issue{margin-top:5px}
+.toggle{padding:4px 8px;color:#026351;border-color:#bdd3cf;font-size:13px}
+.details td{background:#f6faf9;padding:6px 14px 18px}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:0 24px;font-size:13px}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #dae6e3}
+dt{color:#536872}dd{margin:0;text-align:right;white-space:pre-wrap}
+#empty{text-align:center;padding:42px 0}
+[hidden]{display:none!important}
+@media(max-width:930px){
+ main{padding-top:20px}
+ .intro{margin:12px 0 16px}
+ input{width:100%}
+ nav{gap:0 5px;margin:10px 0}
+ nav button{font-size:13px;padding:6px 4px}
+ thead{display:none}
+ table,tbody{display:block}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border-bottom:1px solid #bfcfcc;padding:12px 4px}
+ td{padding:0;border:0;min-width:0}
+ td:before{content:attr(data-label);display:block;color:#536872;font-size:12px}
+ .rownum{grid-column:1/-1;font-size:12px}
+ .rownum:before{display:inline;margin-right:5px}
+ td:nth-child(2),td:nth-child(7){grid-column:1/-1}
+ td:nth-child(2):before,.details td:before{display:none}
+ .details{display:block;padding:0}
+ .details td{display:block;padding:7px 8px}
+ #summary{font-size:13px}
+}
+@media(max-width:470px){#summary{width:100%}}
+@media print{.tools,nav,.toggle{display:none}main{padding:0}th{position:static}tr{break-inside:avoid}}
+</style>
+<main>
+ <header><h1>原品导入核对清单</h1><p>2026-12-16　来源工作表「属性合集」　已导入 <strong id="total"></strong> 条</p></header>
+ <p class="intro">全部原品的末级类目 ID 均留空。建议先核对名称中的克数与净重不同的记录。提示仅供复核，已保留原值，缺失的敏感属性也没有按普货处理。</p>
+ <details><summary>查看核对说明和下次填表建议</summary>
+  <ul>
+   <li>点击属性项数可查看明细。原表中的“详见商品详情”和“详见sku”均按原文保留。物流敏感属性和商品的物品形式含义不同，按各自用途核对。</li>
+   <li>同一原品可用于多个场景。建议单独维护“原品码、场景 ID、末级类目 ID、类目路径”，仅有一个默认类目时可直接填在主表。</li>
+   <li>主表一行一个原品，编码用文本，保留大小写。重量用克，尺寸用毫米，数字列只填数值。净含量、包装净重、毛重分列维护。</li>
+   <li>属性明细可按“原品码、属性名、属性值”分列，多选时每个选项各占一行。导入时再按原品码合并为中台需要的多行文本。</li>
+   <li>此页是导入时的离线快照。筛选项可交叉重叠，点击“重置”可恢复全部记录。</li>
+  </ul>
+ </details>
+ <div class="tools">
+  <input id="search" type="search" aria-label="搜索原品" placeholder="搜索行号、原品码、名称、属性或核对提示">
+  <select id="order" aria-label="排序方式"><option value="issues">核对提示优先</option><option value="row">按原表行号排序</option></select>
+  <button id="reset" type="button">重置</button>
+  <output id="summary" aria-live="polite"></output>
+ </div>
+ <nav id="filters" aria-label="筛选原品"></nav>
+ <table aria-label="已导入原品">
+  <thead><tr><th>原表行号</th><th>原品码及名称</th><th>属性明细</th><th>敏感属性</th><th>毛重 / 净重<small>克（g）</small></th><th>长 × 宽 × 高<small>毫米（mm）</small></th><th>核对提示</th></tr></thead>
+  <tbody id="body"></tbody>
+ </table>
+ <p id="empty" hidden>没有符合条件的原品。请修改搜索内容或重置筛选。</p>
+</main>
+<script type="application/json" id="rows">__ROWS_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($('rows').textContent);
+const dictionary=new Map(rows.map(r=>[r,[r.code,r.name,r.sensitive,...Object.entries(r.attrs).flat(),...r.issues].join(' ').toLowerCase()]));
+const emptyAttrs=r=>!Object.keys(r.attrs).length;
+const measures=r=>[r.gross,r.net,r.length,r.width,r.height];
+const groups=[
+ ['全部',()=>true],
+ ['有核对提示',r=>r.issues.length>0],
+ ['核对克数',r=>r.issues.some(s=>s.startsWith('名称含'))],
+ ['缺属性',emptyAttrs],
+ ['缺物流敏感属性',r=>!r.sensitive],
+ ['缺重量或尺寸',r=>measures(r).some(v=>v==null)],
+ ['仅编码和名称',r=>emptyAttrs(r)&&!r.sensitive&&measures(r).every(v=>v==null)]
+];
+const labels=['原表行号','原品码及名称','属性明细','物流敏感属性','毛重 / 净重（g）','长 × 宽 × 高（mm）','核对提示'];
+const search=$('search'),order=$('order');
+let active=0;
+function add(parent,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);
+ return el;
+}
+$('total').textContent=rows.length;
+const buttons=groups.map(([label,predicate],i)=>{
+ const button=add($('filters'),'button',label);
+ add(button,'span',rows.filter(predicate).length);
+ button.onclick=()=>{active=i;render()};
+ return button;
+});
+function row(parent,r){
+ const tr=add(parent,'tr');
+ const [number,product,attrs,sensitive,weight,size,issues]=labels.map(label=>{
+   const cell=add(tr,'td');
+   cell.dataset.label=label;
+   return cell;
+ });
+ number.className='rownum';
+ number.textContent=r.row;
+ add(product,'code',r.code);
+ add(product,'div',r.name);
+ if(emptyAttrs(r))add(attrs,'span','未填','muted');
+ else{
+  const count=Object.keys(r.attrs).length;
+  const button=add(attrs,'button',count+' 项 ▾','toggle');
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-label','查看第 '+r.row+' 行的 '+count+' 项属性');
+  let detail;
+  button.onclick=()=>{
+   if(!detail){
+    detail=document.createElement('tr');
+    detail.className='details';
+    const cell=add(detail,'td');
+    cell.colSpan=labels.length;
+    const dl=add(cell,'dl');
+    for(const [key,value] of Object.entries(r.attrs)){
+     const pair=add(dl,'div');
+     add(pair,'dt',key);
+     add(pair,'dd',value);
+    }
+    tr.after(detail);
+   }else detail.hidden=!detail.hidden;
+   const open=!detail.hidden;
+   tr.classList.toggle('opened',open);
+   button.setAttribute('aria-expanded',String(open));
+   button.textContent=open?'收起 ▴':count+' 项 ▾';
+  };
+ }
+ function values(cell,array,sep){
+  if(array.every(v=>v==null))add(cell,'span','未填','muted');
+  else cell.textContent=array.map(v=>v??'未填').join(sep);
+ }
+ values(sensitive,[r.sensitive],'');
+ values(weight,[r.gross,r.net],' / ');
+ values(size,[r.length,r.width,r.height],' × ');
+ if(r.issues.length)r.issues.forEach(note=>add(issues,'div',note,'issue'));
+ else add(issues,'span','—','muted');
+}
+function render(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+ const q=search.value.trim().toLowerCase();
+ const selected=rows.filter(r=>groups[active][1](r)&&(!q||(/^\d+$/.test(q)?String(r.row)===q:dictionary.get(r).includes(q))));
+ const priority=r=>r.issues.some(s=>s.startsWith('名称含'))?2:Number(!!r.issues.length);
+ selected.sort((a,b)=>(order.value==='issues'?priority(b)-priority(a):0)||a.row-b.row);
+ const fragment=document.createDocumentFragment();
+ selected.forEach(r=>row(fragment,r));
+ $('body').replaceChildren(fragment);
+ $('summary').textContent='显示 '+selected.length+' 条，共 '+rows.length+' 条';
+ $('empty').hidden=selected.length>0;
+}
+search.oninput=order.onchange=render;
+$('reset').onclick=()=>{search.value='';order.value='issues';active=0;render();search.focus()};
+render();
+</script>
+</html>

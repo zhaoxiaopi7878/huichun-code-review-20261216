@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 86">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7e8bff"/><stop offset="1" stop-color="#4249dc"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#bac4ff"/><stop offset="1" stop-color="#6673ff"/></linearGradient>
+<linearGradient id="c" x2="1" y2="1"><stop stop-color="#e2f1ff"/><stop offset="1" stop-color="#bbcaff"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M8 22q0-7 8-7h18l9 8h38q6 0 6 7v40q0 6-6 6H15q-7 0-7-7Z"/>
+<g transform="rotate(-10 52 45)"><rect x="26" y="9" width="53" height="53" rx="6" fill="white"/><rect x="30" y="13" width="45" height="39" rx="3" fill="url(#c)"/><circle cx="42" cy="23" r="5" fill="#ffb94f"/><path d="m30 43 11-10 6 5 14-14 14 14v14H30Z" fill="#8494f2"/></g>
+<path fill="url(#b)" stroke="#dfe5ff" d="M9 44q0-6 7-6h26l7-7h39q7 0 6 7l-6 33q-1 6-8 6H17q-7 0-7-7Z"/>
+<path stroke="white" opacity=".85" stroke-width="3" stroke-linecap="round" d="M24 65h15"/></svg>

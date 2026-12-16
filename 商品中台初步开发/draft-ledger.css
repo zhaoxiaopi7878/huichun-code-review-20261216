@@ -1,0 +1,102 @@
+.ledgerDirectory .tools h2 span{font-weight:600;font-size:13px;line-height:1.7;background:var(--pale);color:#484aca;padding:0 8px;border-radius:6px}
+.ledgerDirectory .tools .field{width:min(320px,40vw)}
+.ledgerShops table,.ledgerShopHeader{font-variant-numeric:tabular-nums}
+.ledgerShops tr[data-shop]{cursor:pointer}
+.ledgerShops :is(th,td):nth-child(n+2):nth-child(-n+4){text-align:center}
+.ledgerShops :is(th,td):first-child{width:36%;white-space:normal;overflow-wrap:anywhere}
+.ledgerShopName,.ledgerShopHeader,.ledgerShopHeader>div{display:flex;align-items:center;gap:13px}
+.ledgerShopName>span{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:10px;background:var(--pale);color:var(--blue)}
+.ledgerShopName small{margin-top:2px}
+.ledgerShopName em{margin-left:8px;color:var(--muted);font-style:normal;font-size:12px;white-space:nowrap}
+.ledgerFlag{color:#a0560d}
+.ledgerLatest,.ledgerShops button{font-size:13px}
+.ledgerLatest span{color:var(--muted)}
+.ledgerShopHeader{padding:17px 24px;border-bottom:1px solid var(--line);gap:18px}
+.ledgerShopHeader>div{min-width:0;flex-wrap:wrap;gap:3px 14px;padding-left:18px;border-left:1px solid var(--line);overflow-wrap:anywhere}
+.ledgerShopHeader button{font-size:13px}
+.ledgerRetry{padding-bottom:32px}
+.ledgerRetry button{margin:auto}
+.ledgerDirectory .ledgerNotes{margin:0 24px 15px;padding:10px 14px}
+@media(max-width:800px),(min-width:1051px) and (max-width:1100px){
+  .ledgerShops table,.ledgerShops tbody{display:block}
+  .ledgerShops thead{display:none}
+  .ledgerShops tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 5px;border-top:1px solid var(--line);padding:17px}
+  .ledgerShops tbody tr td:nth-child(n){padding:0;width:auto;border:0}
+  .ledgerShops td:first-child{grid-column:1/-1}
+  .ledgerShops td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);margin-bottom:2px;font-size:12px}
+  .ledgerShops td:nth-child(3){border-inline:1px solid var(--line)}
+  .ledgerShops .ledgerLatest{grid-column:1/3;color:var(--muted);font-size:12px}
+  .ledgerShops td:last-child{justify-self:end}
+  .ledgerShopHeader{padding:14px;gap:12px;flex-wrap:wrap}
+  .ledgerShopHeader>div{padding-left:0;border:0}
+}
+@media(max-width:670px){
+  .ledgerDirectory .tools .field{max-width:none;flex-basis:100%}
+  .ledgerDirectory .tools h2{font-size:16px}
+}
+.draftLedger .field{flex:1;max-width:390px}
+.draftLedger .tools{padding-bottom:14px}
+.draftLedger .draftSummary span{color:var(--ink);font-weight:600}
+.draftLedger .draftSummary small{font-size:12px}
+.ledgerRows table{font-variant-numeric:tabular-nums}
+.ledgerRows th,.ledgerRows td{padding-inline:12px}
+.ledgerRows :first-child:is(th,td){padding-left:24px;width:32%}
+.ledgerRows :last-child:is(th,td){padding-right:24px}
+.ledgerRows td{white-space:normal;overflow-wrap:anywhere}
+.ledgerRows td:nth-child(2){width:20%}
+.ledgerRows td:nth-child(3){width:14%}
+.ledgerRows td:nth-child(4){width:184px;white-space:nowrap;font-size:13px}
+.ledgerRows td:nth-child(5){white-space:nowrap;width:133px}
+.ledgerRows td b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ledgerRows td:nth-child(4) small{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.ledgerRows .link{font-size:13px}
+.badge.ledgerPending{color:#89500f;background:#fff3dd}
+.badge.ledgerPending:before{background:#c57712}
+body:has(.ledgerDialog[open]){overflow:hidden}
+dialog.ledgerDialog{width:min(94vw,930px)}
+.ledgerHead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.ledgerHead .badge{flex:none}
+.ledgerDetail h3{margin:24px 0 12px}
+.ledgerDetail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0;padding:16px;background:var(--surface);border-radius:8px}
+.ledgerDetail dt,.ledgerEvent small{color:#58647b;font-size:12px}
+.ledgerDetail dd{margin:3px 0 0;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.ledgerDetail dd small{color:var(--muted)}
+.ledgerNotes{margin:14px 0;padding:10px 16px 10px 32px;background:#fff7e9;color:#854d11;border-radius:8px;font-size:13px}
+.ledgerNotes li+li{margin-top:4px}
+.ledgerMissing{margin:0 0 10px;color:#5f6c84;font-size:13px}
+.ledgerGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:12px;max-height:295px;overflow:auto;padding:5px}
+.ledgerGallery button{display:block;padding:4px;height:auto;min-width:0}
+.ledgerGallery img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:5px;background:var(--surface);white-space:normal;overflow:hidden;font-size:12px}
+.ledgerGallery span{display:block;padding:6px 2px 3px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+dialog.ledgerPreview{width:min(94vw,1080px)}
+.ledgerPreview header b{overflow-wrap:anywhere}
+.ledgerPreview img{display:block;width:100%;height:min(68dvh,calc(90dvh - 155px));object-fit:contain;background:var(--surface)}
+.ledgerPreview footer{justify-content:center;gap:16px}
+.ledgerPreview footer button{height:32px}
+.ledgerEvent{border-top:1px solid var(--line);padding:14px 0 5px}
+.ledgerEvent small{display:inline-block;margin:0 0 8px 12px}
+.ledgerDetail details{border-top:1px solid #edf0f6}
+.ledgerDetail summary{cursor:pointer;padding:11px 0;color:#4542cb;font-size:13px}
+.ledgerDetail pre{max-height:42dvh;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 16px}
+.ledgerDetail [data-copy]{font-size:13px}
+@media(max-width:890px),(min-width:1051px) and (max-width:1130px){
+  .ledgerRows table,.ledgerRows tbody{display:block}
+  .ledgerRows thead{display:none}
+  .ledgerRows tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,auto);border-top:1px solid var(--line);gap:10px;padding:16px 20px}
+  .ledgerRows tbody tr td:nth-child(n){width:auto;padding:0;border:0;font-size:13px;white-space:normal}
+  .ledgerRows tbody tr td:first-child{grid-column:1/-1;font-size:14px}
+  .ledgerRows td:nth-child(3),.ledgerRows td:nth-child(5){text-align:right;max-width:145px}
+  .ledgerRows td:nth-child(4) small{white-space:nowrap;max-width:100%}
+  .ledgerRows td:last-child{grid-column:1/-1;justify-self:end}
+}
+@media(max-width:670px){
+  .draftLedger .field{max-width:none}
+  .draftLedger .draftSummary,.ledgerRows tbody tr,.ledgerRows .pager{padding-inline:14px}
+  .ledgerHead{flex-wrap:wrap;gap:7px}
+  .ledgerDetail dl{grid-template-columns:1fr;gap:10px;padding:12px}
+  .ledgerDetail dl>div{display:grid;grid-template-columns:34% minmax(0,1fr);gap:9px}
+  .ledgerDetail dt{padding-top:1px}
+  .ledgerDetail dd{margin:0;font-size:13px}
+  .ledgerEvent small{display:block;margin:4px 0 8px}
+  .ledgerGallery{gap:8px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+}

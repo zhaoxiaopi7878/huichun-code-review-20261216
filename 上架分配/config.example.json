@@ -1,0 +1,24 @@
+{
+  "scanRoots": [],
+  "excludeTopLevel": [
+    "上架分配",
+    "上架分配流_v2便捷包",
+    "已完成"
+  ],
+  "ruleWorkbook": "",
+  "nodeExe": "",
+  "pnpmExe": "",
+  "includeUnchanged": false,
+  "reassignExisting": false,
+  "onlyAllocateNew": true,
+  "allocationMode": "roundRobin",
+  "onlineWrite": false,
+  "onlineFileUrl": "",
+  "onlineSheets": {
+    "task": "",
+    "sceneConfig": "",
+    "roster": "",
+    "scanConfig": ""
+  },
+  "onlineTaskTable": ""
+}

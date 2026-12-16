@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temu Cookie 提取器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <span class="logo">T</span>
+        <div class="brand-txt">
+          <h1>Temu Cookie 提取器</h1>
+          <p class="site" id="siteLine">正在读取…</p>
+        </div>
+      </div>
+      <button class="btn-icon" id="btnRefresh" title="重新读取 Cookie">⟳</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span>Cookie 总数</span>
+        <b id="statTotal">0</b>
+      </div>
+      <div class="stat">
+        <span>已选</span>
+        <b id="statPicked">0</b>
+      </div>
+      <div class="stat">
+        <span>登录态</span>
+        <b id="statLogin" class="dim">—</b>
+      </div>
+      <div class="stat clickable" id="mallidBox" title="点击复制店铺 ID">
+        <span>店铺 mallid</span>
+        <b id="statMallid" class="mono dim">—</b>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-pane="cookies">Cookie 列表</button>
+      <button class="tab" data-pane="export">导出</button>
+      <button class="tab" data-pane="sync">同步</button>
+      <button class="tab" data-pane="storage">本地存储</button>
+    </nav>
+
+    <!-- ============ Cookie 列表 ============ -->
+    <section class="pane is-active" data-pane="cookies">
+      <div class="toolbar">
+        <input id="search" class="input" type="search" placeholder="搜索名称 / 值 / 域名" autocomplete="off" spellcheck="false" />
+        <select id="domainFilter" class="select" title="按域名筛选"></select>
+        <button id="btnSlim" class="btn-mini on" title="只保留登录必需的字段，其余不参与复制/同步">精简</button>
+        <button id="btnToggleAll" class="btn-mini" title="全选 / 全不选">全选</button>
+      </div>
+      <div class="list" id="cookieList"></div>
+      <div class="footer">
+        <button class="btn primary" id="btnCopyHeader">复制 Cookie 串</button>
+        <button class="btn" id="btnCopyPool">复制 cookie_pool 条目</button>
+      </div>
+    </section>
+
+    <!-- ============ 导出 ============ -->
+    <section class="pane" data-pane="export">
+      <div class="grid">
+        <button class="btn fmt" data-fmt="cookie">Cookie 串</button>
+        <button class="btn fmt" data-fmt="header">请求头 Cookie:</button>
+        <button class="btn fmt" data-fmt="pool">cookie_pool 条目</button>
+        <button class="btn fmt" data-fmt="json">JSON（完整字段）</button>
+        <button class="btn fmt" data-fmt="netscape">Netscape cookies.txt</button>
+        <button class="btn fmt" data-fmt="playwright">Playwright addCookies</button>
+      </div>
+      <textarea id="preview" class="preview" readonly spellcheck="false" placeholder="点击上方任一格式，内容会复制到剪贴板并在此预览。"></textarea>
+      <div class="footer">
+        <button class="btn" id="btnDownload">下载当前内容</button>
+        <span class="hint" id="exportHint">仅导出已勾选的 Cookie</span>
+      </div>
+    </section>
+
+    <!-- ============ 同步到 cookie_pool.py / MySQL ============ -->
+    <section class="pane" data-pane="sync">
+      <div class="sync-head">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncService" class="sync-svc">检查本地服务…</span>
+        <button class="btn-mini" id="btnSyncRefresh">刷新</button>
+      </div>
+      <div class="sync-target">
+        <div class="kv"><span>当前店铺</span><b id="syncStore" class="mono">—</b></div>
+        <div class="kv"><span>写入位置</span><b id="syncTarget" class="dim">cookie_pool.py + MySQL</b></div>
+      </div>
+      <div class="sync-actions">
+        <button class="btn primary" id="btnSyncAll" title="用当前登录 Cookie 的凭证字段，一次生成全部店铺的 Cookie">同步全部店铺</button>
+      </div>
+      <div class="sync-actions">
+        <button class="btn" id="btnSyncNow">仅同步当前店铺</button>
+        <label class="switch">
+          <input type="checkbox" id="autoSync" />
+          <span>自动同步</span>
+        </label>
+      </div>
+      <div class="list" id="syncShops">
+        <p class="empty">正在读取店铺列表…</p>
+      </div>
+      <div class="sync-last" id="syncLast">最近一次同步：—</div>
+    </section>
+
+    <!-- ============ 本地存储 ============ -->
+    <section class="pane" data-pane="storage">
+      <div class="toolbar">
+        <button class="btn" id="btnGrabStorage">读取当前标签页 localStorage</button>
+        <button class="btn" id="btnCopyStorage">复制全部 JSON</button>
+      </div>
+      <div class="list" id="storageList">
+        <p class="empty">在 Temu / 商家后台页面点击上方按钮，可读取页面 localStorage 与 sessionStorage。</p>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
